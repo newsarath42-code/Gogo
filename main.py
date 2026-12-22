@@ -56,7 +56,7 @@ def save_watchlist(data):
 
 def get_m3u8_link(url):
     try:
-        result = subprocess.run(['yt-dlp', '-g', '--no-warnings', '--no-playlist', '-S', 'res:540', url],
+        result = subprocess.run(['yt-dlp', '-g', '--no-warnings', '--no-playlist', '-S', 'res:360', url],
                                 capture_output=True, text=True, timeout=30)
         out = result.stdout.strip()
         if not out:
