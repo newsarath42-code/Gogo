@@ -14,7 +14,7 @@ import yt_dlp
 logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s")
 logger = logging.getLogger(__name__)
 
-TOKEN = "9234893293:AAH2D0btjTHGawsfVSkI2_rq1rS1-Q0b71A"
+TOKEN = "9232576787:AAG9RwuwDVVm7mGYs5wqxaCUsV-xS8HqhtQ"
 CHANNEL_ID = "-1003855454152"
 MIXDROP_API_KEY = "7XWBFLVG92gjsKnc"
 MIXDROP_EMAIL = "mllegend249@gmail.com"
@@ -56,7 +56,7 @@ def save_watchlist(data):
 
 def get_m3u8_link(url):
     try:
-        result = subprocess.run(['yt-dlp', '-g', '--no-warnings', '--no-playlist', '-S', 'res:480', url],
+        result = subprocess.run(['yt-dlp', '-g', '--no-warnings', '--no-playlist', '-S', 'res:540', url],
                                 capture_output=True, text=True, timeout=30)
         out = result.stdout.strip()
         if not out:
@@ -241,7 +241,7 @@ async def record_live(url, title, thumb_url=None):
         full_file = f"downloads/{safe_title}_{label.replace(' ', '_')}_{int(time.time())}.mp4"
         # Fragmented mp4: මැදදි crash වුනත් file එක play කරන්න පුළුවන්
         cmd = ['ffmpeg', '-y', '-reconnect', '1', '-reconnect_streamed', '1',
-               '-reconnect_delay_max', '3', '-i', m3u8, '-fs', '350M',
+               '-reconnect_delay_max', '3', '-i', m3u8, '-fs', '400M',
                '-c', 'copy', '-bsf:a', 'aac_adtstoasc',
                '-movflags', '+frag_keyframe+empty_moov+default_base_moof', full_file]
         logger.info("Recording %s...", label)
