@@ -20,7 +20,12 @@ MIXDROP_API_KEY = "7XWBFLVG92gjsKnc"
 MIXDROP_EMAIL = "mllegend249@gmail.com"
 PORT = int(os.getenv('PORT', 10000))
 
-LINKS = ["https://chaturbate.com/adorable_anna"]
+LINKS = ["https://chaturbate.com/adorable_anna",
+        "https://chaturbate.com/pamelacullen",
+     "https://chaturbate.com/mollyflwers",
+        "https://chaturbate.com/asianpussy39",
+        "https://chaturbate.com/chlooee_",
+        "https://chaturbate.com/_natasha18_",]
 WATCH_FILE = "watchlist.json"
 recording_tasks = {}
 background_tasks = set()
